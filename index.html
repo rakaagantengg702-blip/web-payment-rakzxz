@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran DANA, QRIS & GOPAY</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .method {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 15px;
+            padding: 25px;
+            width: calc(100% - 30px);
+            max-width: 350px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .method:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .method h3 {
+            color: #2575fc;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .qr-code img:hover {
+            transform: scale(1.05);
+        }
+
+        .account-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .account-number {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2575fc;
+            margin: 10px 0;
+            letter-spacing: 1px;
+        }
+
+        .copy-btn {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(38, 117, 252, 0.4);
+        }
+
+        .instructions {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .instructions h4 {
+            color: #2575fc;
+            margin-bottom: 10px;
+        }
+
+        .instructions ol {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f1f3f5;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .payment-methods {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .method {
+                width: 100%;
+                max-width: 100%;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pembayaran Digital</h1>
+            <p>Pilih metode pembayaran yang Anda inginkan</p>
+        </header>
+
+        <div class="payment-methods">
+            <div class="method">
+                <h3>DANA</h3>
+                <div class="account-info">
+                    <p>Nomor Telepon DANA</p>
+                    <div class="account-number" id="dana-account">089508762418</div>
+                    <button class="copy-btn" onclick="copyToClipboard('dana-account')">Salin Nomor</button>
+                </div>
+                <div class="instructions">
+                    <h4>Cara Pembayaran:</h4>
+                    <ol>
+                        <li>Buka aplikasi DANA di ponsel Anda</li>
+                        <li>Pilih "Kirim" atau "Transfer"</li>
+                        <li>Masukkan nomor di atas</li>
+                        <li>Masukkan jumlah transfer</li>
+                        <li>Konfirmasi dan selesaikan pembayaran</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="method">
+                <h3>QRIS</h3>
+                <div class="qr-code">
+                    <img src="https://img1.pixhost.to/images/8384/636892893_fixzzxcpanel.jpg" alt="QR Code Pembayaran">
+                </div>
+                <div class="instructions">
+                    <h4>Cara Pembayaran:</h4>
+                    <ol>
+                        <li>Buka aplikasi e-wallet atau mobile banking yang mendukung QRIS</li>
+                        <li>Pilih fitur scan QR code</li>
+                        <li>Arahkan kamera ke QR code di atas</li>
+                        <li>Masukkan jumlah pembayaran</li>
+                        <li>Konfirmasi dan selesaikan pembayaran</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="method">
+                <h3>GOPAY</h3>
+                <div class="account-info">
+                    <p>Nomor Telepon GOPAY</p>
+                    <div class="account-number" id="gopay-account">088976109146</div>
+                    <button class="copy-btn" onclick="copyToClipboard('gopay-account')">Salin Nomor</button>
+                </div>
+                <div class="instructions">
+                    <h4>Cara Pembayaran:</h4>
+                    <ol>
+                        <li>Buka aplikasi Gojek di ponsel Anda</li>
+                        <li>Pilih "Bayar" atau "Transfer"</li>
+                        <li>Masukkan nomor di atas</li>
+                        <li>Masukkan jumlah transfer</li>
+                        <li>Konfirmasi dan selesaikan pembayaran</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 Pembayaran Digital. Semua hak dilindungi.</p>
+        </footer>
+    </div>
+
+    <script>
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.innerText;
+            
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            
+            alert('Nomor berhasil disalin: ' + text);
+        }
+    </script>
+</body>
+</html>
